@@ -1,0 +1,56 @@
+<template>
+  <lightning-modal-header label="Files List from Salesforce"></lightning-modal-header>
+  <lightning-modal-body>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+      <thead>
+        <tr class="slds-line-height_reset">
+          <th>
+            <div class="slds-truncate" title="File Name">File Name</div>
+          </th>
+          <th>
+            <div class="slds-truncate" title="File Extension">File Extension</div>
+          </th>
+          <th>
+            <div class="slds-truncate" title="Document Id">Document Id</div>
+          </th>
+          <th>
+            <div class="slds-truncate"></div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <template
+          if:false={noData}
+          for:each={attachments}
+          for:item="item"
+          for:index="index"
+        >
+          <tr data-index={index} class="slds-hint-parent" key={item.Id}>
+            <td data-index={index}>
+              <div>{item.Title}</div>
+            </td>
+            <td>
+              <div>{item.FileExtension}</div>
+            </td>
+            <td>
+              <div>{item.Id}</div>
+            </td>
+            <td class="slds-align_absolute-center">
+              <lightning-button
+                data-index={index}
+                label="Edit with ComPDF Webviewer"
+                onclick={viewButton}
+                variant="Brand"
+              ></lightning-button>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+    <template if:true={noData}>
+      <div class="slds-align_absolute-center" style="height: 5rem">
+        No Record Found
+      </div>
+    </template>
+  </lightning-modal-body>
+</template>

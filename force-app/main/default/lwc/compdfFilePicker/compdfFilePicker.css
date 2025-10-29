@@ -1,0 +1,55 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  font-weight: 510;
+  line-height: 140%;
+}
+
+.file-upload {
+  margin-bottom: 20px;
+  height: 140px;
+  width: 100%;
+  background: #f6f9fd;
+  border: 2px dashed #a9aeb7;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 80px;
+}
+
+.file-upload.dragover {
+  background-color: white;
+}
+
+.icon {
+  padding-bottom: 12px;
+}
+
+.button {
+  --sds-c-button-brand-color-background: #396ffa;
+  --sds-c-button-brand-border-radius: 4px;
+  --sds-c-button-brand-color-text: white;
+  --slds-c-button-spacing-block-end: 9px;
+  --slds-c-button-spacing-block-start: 9px;
+  --slds-c-button-brand-color-border: #396ffa;
+  --slds-c-button-brand-color-background-hover: #244ff0;
+  --slds-c-button-brand-color-border-hover: #244ff0;
+  --slds-c-button-brand-color-background-active: #244ff0;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.text {
+  font-size: 1rem;
+  line-height: 19px;
+  text-align: center;
+  color: #000;
+}
+
+.link {
+  color: #396ffa;
+}
