@@ -31,7 +31,7 @@ To deploy the ComPDF Web SDK package to your Salesforce organization, follow the
 2. Clone the ComPDF Salesforce SDK repository from GitHub repo:
 
    ```bash
-   git clone https://
+   git clone https://github.com/ComPDFKit/compdf-web-example-salesforce.git
    ```
 
 3. In the terminal, go to the ComPDF Salesforce SDK project folder and run the following command to install the npm module.
@@ -41,6 +41,11 @@ To deploy the ComPDF Web SDK package to your Salesforce organization, follow the
    ```
 
 4. The ComPDF Salesforce SDK integration example now makes use of the ComPDF Web SDK available from our server at `https://static.compdf.com`, which means it's no longer limited by Salesforce's upload assets size 5MB limit.
+   
+   In order to set the ComPDF Web SDK version you want to use, open `./force-app/main/default/lwc/compdfViewer/compdfViewer.js` and edit the [line 16](./force-app/main/default/lwc/compdfViewer/compdfViewer.js#L16) to reflect the ComPDF Web SDK version. For example, in order to use version 2.8.2, you should change the URL pointing to the CDN to:
+   ```js
+   @api assetBase = 'https://static.compdf.com/compdf-webviewer@2.8.2'
+   ```
 
 5. If you have a paid license key, you can add the `licenseKey` property value to the `WebViewer` constructor here [`./force-app/main/default/lwc/compdfViewer/compdfViewer.js`](./force-app/main/default/lwc/compdfViewer/compdfViewer.js#L13).
 
