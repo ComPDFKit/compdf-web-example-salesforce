@@ -1,33 +1,63 @@
-# ComPDF Salesforce SDK Integration
+# ComPDF SDK for Web (Salesforce Example)
 
-## Integrate into a New Salesforce Project as a Lightning Web Component
+As part of the KDAN ecosystem, ComPDF Salesforce SDK enables you to open PDF file inside Salesforce. This unlocks the full functionality of ComPDF Web SDK in Salesforce, including view, annotations, manipulate, and signatures PDF.
 
-ComPDF Salesforce SDK enables you to open PDF file inside Salesforce. This unlocks the full functionality of ComPDF Web SDK in Salesforce, including view, annotations, manipulate, and signatures PDF.
+This README explains how to integrate ComPDF Web SDK into a new Salesforce project. The integration works as a [Lightning web component (LWC)](https://developer.salesforce.com/docs/component-library/documentation/en/lwc) that you can add to any Salesforce organization.
 
-This README explains how to integrate ComPDF Web SDK into a new Salesforce project. The integration works as a [Lightning web component (LWC)][lwc] that you can add to any Salesforce organization.
+ComPDF Salesforce SDK shares the same APIs as ComPDF Web SDK Standalone. For more information on customizing your Salesforce application, see the [ComPDF SDK for Web Standalone documentation](https://www.compdf.com/guides/pdf-sdk/web/overview?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit).
 
-ComPDF Salesforce SDK shares the same APIs as ComPDF Web SDK Standalone. For more information on customizing your Salesforce application, see the [ComPDF Web SDK Standalone documentation][web docs].
+If you find this library helpful, please consider giving us a ⭐ **Star** on GitHub! Have feedback or questions? Join the conversation in our [Discussions](https://github.com/orgs/ComPDFKit/discussions).
+
+![webui](https://www.compdf.com/images/platform/web/webDemo@2x.png)
+
+
+
+**Why ComPDF SDK?**
+
+* **Easy to Integrate:** Integrate PDF functionalities easily with our powerful SDK and clear documentation and guides with few lines of code.
+  
+* **Fully Customizable UI:** Design a unique interface for your products with fully customizable UI source code by a high-performing SDK.
+  
+* **[Comprehensive PDF Features:](https://www.compdf.com/pdf-sdk/features-list?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit)** Supports generation, viewing, annotation, page editing, content editing, conversion, OCR, redaction, signing, forms, parsing, measurement, compression, comparison, color separation, batch processing, and more.
+  
+* **Faster Time-to-Market:** Comprehensive SDK libraries save your time and expenses and roll out your applications and projects.
+  
+* **High-quality Service:** We provide 24/7 professional one-to-one technical support, including onsite service and remote assistance via phone and email.
+  
+
+## Table of Contents
+
+* [Obtain your license key](#obtain-your-license-key)
+* [Requirements](#requirements)
+* [Deploying the Package to your Salesforce](#deploying-the-package-to-your-salesforce)
+* [Changing the Security Settings](#changing-the-security-settings)
+* [Using the ComPDF Web SDK in Salesforce](#using-the-compdf-web-sdk-in-salesforce)
+* [Implementation Details for Developers](#implementation-details-for-developers)
+  * [Communicating with CoreControls from Lightning Web Component](#communicating-with-corecontrols-from-lightning-web-component)
+* [Changelog](#changelog)
 
 ## Obtain your license key
 
-A license key is required to run WebViewer. You can refer to our [license help guide][license faq] to obtain a license key.
+ComPDF SDK for Web supports flexible licensing options. You can click to [apply for a license online](https://www.compdf.com/pricing?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit). You can refer to our [license help guide](https://www.compdf.com/faq/how-can-I-get-a-license-key?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit) to obtain a license key.
+
+If you need more information, you can [contact our sales team](https://www.compdf.com/contact-sales?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit). Each license is valid only for the root domain name and any of its subdomains. Please note that it is not allowed to distribute any documents, sample code, or source code from the ComPDF SDK package to third parties.
 
 ## Requirements
 
 Before continuing, perform all of the following actions:
 
-- Install the [Salesforce CLI][salesforce cli].
-- Install the [latest stable version of Node.js][node.js] and NPM.
+* Install the [Salesforce CLI]([Salesforce Developers | Salesforce CLI | Developer](https://developer.salesforce.com/tools/salesforcecli)).
+* Install the [latest stable version of Node.js](https://nodejs.org/en/download/) and NPM.
 
 ## Deploying the Package to your Salesforce
 
 To deploy the ComPDF Web SDK package to your Salesforce organization, follow these steps.
 
-1. Set up your Salesforce development environment. Follow the instructions in the [Setup Development Guide][setup doc] or in the [Setup Development Trailhead][setup trailhead] Trailhead module. The steps include:
-   * [Enable Dev Hub in you project][enable dev hub].
-   * [Install Salesforce CLI][salesforce cli]. Or see the [Salesforce CLI Setup Guide][salesforce cli setup guide] for complete installation instructions.
-   * (Optional) [Install Salesforce Extensions for Visual Studio Code][salesforce dx].
-
+1. Set up your Salesforce development environment. Follow the instructions in the [Setup Development Guide](https://developer.salesforce.com/docs/platform/lwc/guide/install-setup-develop.html) or in the [Setup Development Trailhead](https://trailhead.salesforce.com/content/learn/projects/set-up-your-lightning-web-components-developer-tools/install-development-tools) Trailhead module. The steps include:
+  
+  * [Enable Dev Hub in you project](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_enable_devhub.htm).
+  * [Install Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli). Or see the [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup) for complete installation instructions.
+  * (Optional) [Install Salesforce Extensions for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=salesforce.salesforcedx-vscode).
 2. Clone the ComPDF Salesforce SDK repository from GitHub repo:
 
    ```bash
@@ -178,16 +208,6 @@ export default class CompdfViewer extends LightningElement {
 ```
 
 
-[web docs]: https://www.compdf.com/guides/pdf-sdk/web/overview
-[lwc]: https://developer.salesforce.com/docs/component-library/documentation/en/lwc
-[developer]: https://developer.salesforce.com/signup
-[setup doc]: https://developer.salesforce.com/docs/platform/lwc/guide/install-setup-develop.html
-[setup trailhead]: https://trailhead.salesforce.com/content/learn/projects/set-up-your-lightning-web-components-developer-tools/install-development-tools
-[enable dev hub]: https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_enable_devhub.htm
-[salesforce cli setup guide]: https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup
-[salesforce cli]: https://developer.salesforce.com/tools/salesforcecli
-[salesforce dx]: https://marketplace.visualstudio.com/items?itemName=salesforce.salesforcedx-vscode
-[node.js]: https://nodejs.org/en/download/
-[license faq]: https://www.compdf.com/faq/how-can-I-get-a-license-key
-[lockerService]: https://developer.salesforce.com/blogs/developer-relations/2017/02/lockerservice-lightning-container-third-party-libraries-lightning-components.html
-[postMessage]: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
+## Changelog
+
+Go to our [changelog](https://www.compdf.com/pdf-sdk/changelog-web?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit) to keep up with the latest updates, improvements, and bug fixes.
