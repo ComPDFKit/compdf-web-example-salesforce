@@ -1,40 +1,108 @@
 # ComPDF SDK for Web (Salesforce Example)
 
-As part of the KDAN ecosystem, ComPDF Salesforce SDK enables you to open PDF file inside Salesforce. This unlocks the full functionality of ComPDF Web SDK in Salesforce, including view, annotations, manipulate, and signatures PDF.
+As part of the KDAN ecosystem, ComPDF Salesforce SDK enables you to open PDF file inside Salesforce. This unlocks the full functionality of ComPDF Web SDK in Salesforce, including view, annotations, manipulate, and signatures PDF. 
 
 This README explains how to integrate ComPDF Web SDK into a new Salesforce project. The integration works as a [Lightning web component (LWC)](https://developer.salesforce.com/docs/component-library/documentation/en/lwc) that you can add to any Salesforce organization.
 
-ComPDF Salesforce SDK shares the same APIs as ComPDF Web SDK Standalone. For more information on customizing your Salesforce application, see the [ComPDF SDK for Web Standalone documentation](https://www.compdf.com/guides/pdf-sdk/web/overview?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit).
+ComPDF Salesforce SDK shares the same APIs as ComPDF Web SDK Standalone. For more information on customizing your Salesforce application, see the [ComPDF SDK for Web Standalone documentation](https://www.compdf.com/guides/pdf-sdk/web/overview?utm_source=github_readme_web_example_salesforce&utm_medium=referral&utm_campaign=github_readme_web_example_salesforce).
 
-If you find this library helpful, please consider giving us a ⭐ **Star** on GitHub! Have feedback or questions? Join the conversation in our [Discussions](https://github.com/orgs/ComPDFKit/discussions).
+> If you find this library helpful, please consider giving us a ⭐ **Star** on GitHub! Have feedback or questions? Join the conversation in our [Discussions](https://github.com/orgs/ComPDFKit/discussions).
 
 ![webui](https://www.compdf.com/images/platform/web/webDemo@2x.png)
-
-
 
 **Why ComPDF SDK?**
 
 * **Easy to Integrate:** Integrate PDF functionalities easily with our powerful SDK and clear documentation and guides with few lines of code.
-  
+
 * **Fully Customizable UI:** Design a unique interface for your products with fully customizable UI source code by a high-performing SDK.
-  
-* **[Comprehensive PDF Features:](https://www.compdf.com/pdf-sdk/features-list?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit)** Supports generation, viewing, annotation, page editing, content editing, conversion, OCR, redaction, signing, forms, parsing, measurement, compression, comparison, color separation, batch processing, and more.
-  
+
+* **[Comprehensive PDF Features:](https://www.compdf.com/pdf-sdk/features-list?utm_source=github_readme_web_example_salesforce&utm_medium=referral&utm_campaign=github_readme_web_example_salesforce)** Supports generation, viewing, annotation, page editing, content editing, conversion, OCR, redaction, signing, forms, parsing, measurement, compression, comparison, color separation, batch processing, and more.
+
 * **Faster Time-to-Market:** Comprehensive SDK libraries save your time and expenses and roll out your applications and projects.
-  
+
 * **High-quality Service:** We provide 24/7 professional one-to-one technical support, including onsite service and remote assistance via phone and email.
-  
 
 ## Table of Contents
 
-* [Obtain your license key](#obtain-your-license-key)
-* [Requirements](#requirements)
-* [Deploying the Package to your Salesforce](#deploying-the-package-to-your-salesforce)
-* [Changing the Security Settings](#changing-the-security-settings)
-* [Using the ComPDF Web SDK in Salesforce](#using-the-compdf-web-sdk-in-salesforce)
-* [Implementation Details for Developers](#implementation-details-for-developers)
-  * [Communicating with CoreControls from Lightning Web Component](#communicating-with-corecontrols-from-lightning-web-component)
-* [Changelog](#changelog)
+- [Supported Features](#supported-features)
+- [Obtain your license key](#obtain-your-license-key)
+- [Requirements](#requirements)
+- [Deploying the Package to your Salesforce](#deploying-the-package-to-your-salesforce)
+- [Changing the Security Settings](#changing-the-security-settings)
+- [Using the ComPDF Web SDK in Salesforce](#using-the-compdf-web-sdk-in-salesforce)
+- [Implementation Details for Developers](#implementation-details-for-developers)
+  - [Communicating with CoreControls from Lightning Web Component](#communicating-with-corecontrols-from-lightning-web-component)
+- [Changelog](#changelog)
+* [Support](#support)
+* [Related](#related)
+
+## Supported Features
+
+* **Viewer**:
+  
+  * Fast and smooth PDF rendering and viewing
+  
+  * Display Modes - single/double page, vertical & horizontal scrolling, cover mode, crop mode
+  
+  * Text Search & Selection
+  
+  * PDF Navigation - outlines, bookmarks
+
+* **Annotations**:
+  
+  * Notes - add longer comments with adjustable icon shape and color
+  
+  * Ink - freehand drawing with customizable color, opacity, line thickness
+  
+  * Text - add, move, resize text directly on page
+  
+  * Inspector - adjust annotation looks (line styles, borders, colors, opacity, font)
+  
+  * Comment on Annotations and Update Status
+  
+  * Import & Export & Flatten Annotations (XFDF, FDF, JSON)
+  
+  * Highlight, Underline, Strikeout, Squiggly
+  
+  * Shapes - Rectangle, Oval, Line, Arrow, Polygon, Polyline, Cloud
+  
+  * Stamps, Sound, Movie, File Attachment, Link, Distance, Perimeter, Area
+
+* **Document Editor**:
+  
+  * Page manipulation - insert, delete, rotate, reorder, extract, crop
+  
+  * Split PDF, Merge PDF
+
+* **Content Editor**: Edit PDF text and images directly like in Word
+
+* **Signatures**:
+  
+  * Electronic Signatures - draw, type, image signatures
+  
+  * Digital Signatures - certificate-based signature validation
+
+* **Forms**:
+  
+  * Process fillable and static PDF forms
+  
+  * Form filling, form creation, form flattening
+
+* **Security**:
+  
+  * Encryption - set open password, permission password
+  
+  * Restrict printing, copying, editing
+
+* **Redaction**: Permanently remove sensitive content from PDFs
+
+* **Layers**: View, edit, display, lock, and export specific layers within a file
+
+* **Color Separation**: Identify color models like CMYK, PMS. Toggle color visibility and view details.
+
+* **Measurement**: Distance, area, perimeter measurement tools
+
+* **Compare Documents**: Side-by-side document comparison to highlight differences
 
 ## Obtain your license key
 
@@ -210,4 +278,28 @@ export default class CompdfViewer extends LightningElement {
 
 ## Changelog
 
-Go to our [changelog](https://www.compdf.com/pdf-sdk/changelog-web?utm_source=github&utm_medium=compdf-web-example-salesforce&utm_campaign=compdf_web_example_salesforce_repo&ref_platform_id=github_compdfkit) to keep up with the latest updates, improvements, and bug fixes.
+Go to our [changelog](https://www.compdf.com/pdf-sdk/changelog-web?utm_source=github_readme_web_example_salesforce&utm_medium=referral&utm_campaign=github_readme_web_example_salesforce) to keep up with the latest updates, improvements, and bug fixes.
+
+## Support
+
+ComPDF has a professional R&D team that produces comprehensive technical documentation and guides to help developers. Also, you can get an immediate response when reporting your problems to our support team.
+
+* For detailed information, please visit our [Guides](https://www.compdf.com/guides/pdf-sdk/web/overview?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs) page.
+
+* For technical assistance, please reach out to our [Technical Support](https://www.compdf.com/support?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs).
+
+* To get more details and an accurate quote, please contact our [Sales Team](https://compdf.com/contact-sales?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs).
+
+## Related
+
+* Download [ComPDF SDK for Web](https://www.npmjs.com/package/@compdfkit_pdf_sdk/webviewer) in npm.
+
+* [Online Demo of ComPDF SDK](https://www.compdf.com/webviewer/demo?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs)
+
+* Integrate ComPDF SDK for Web into [Salesforce](https://www.compdf.com/pdf-sdk/salesforce?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs), [SharePoint](https://www.compdf.com/pdf-sdk/sharepoint?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs), [Microsoft Teams](https://www.compdf.com/contact-sales?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs), etc.
+
+* [How to integrate ComPDF SDK for Web into a Vue.js project](https://www.compdf.com/blog/integrate-compdfkit-web-sdk-in-vuejs-app?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs)
+
+* [ComPDF SDK for Web - Standalone Deployment](https://www.compdf.com/blog/compdfkit-standalone-deployment-for-web?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs)
+
+* Recognize and extract data from PDFs with our online [Extract Demo](https://www.compdf.com/pdf-extract/demo?utm_source=github_readme_web_example_vuejs&utm_medium=referral&utm_campaign=github_readme_web_example_vuejs)
