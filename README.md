@@ -6,7 +6,7 @@ This README explains how to integrate ComPDF Web SDK into a new Salesforce proje
 
 ComPDF Salesforce SDK shares the same APIs as ComPDF Web SDK Standalone. For more information on customizing your Salesforce application, see the [ComPDF SDK for Web Standalone documentation](https://www.compdf.com/guides/pdf-sdk/web/overview?utm_source=github_readme_web_example_salesforce&utm_medium=referral&utm_campaign=github_readme_web_example_salesforce).
 
-> If you find this library helpful, please consider giving us a ⭐ **Star** on GitHub! Have feedback or questions? Join the conversation in our [Discussions](https://github.com/orgs/ComPDFKit/discussions).
+> If you find this library helpful, please consider giving us a ⭐ **Star** on GitHub! Have feedback or questions? Join the conversation in our [Discussions](https://github.com/ComPDFKit/compdf-web-example-salesforce/discussions).
 
 ![webui](https://www.compdf.com/images/platform/web/webDemo@2x.png)
 
